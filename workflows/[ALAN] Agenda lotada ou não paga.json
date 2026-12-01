@@ -1,9 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "updatedAt": "2026-11-17T14:41:04.214Z",
-    "createdAt": "2026-11-17T14:41:04.214Z",
-    "versionId": "a2daa3cb-c9af-44c4-9fee-d9e2214577f7",
+    "updatedAt": "2026-12-01T14:43:10.908Z",
+    "createdAt": "2026-12-01T14:43:10.908Z",
+    "versionId": "a8f9ffd9-def1-4a2c-878f-000f27275be9",
     "workflowId": "8CaGB3jvVY3vrliD",
     "nodes": [
       {
@@ -18,7 +18,7 @@
           0,
           0
         ],
-        "id": "29cb77dc-ccbf-4917-88d1-cc53b67e3c5d",
+        "id": "f505f1f7-db6a-4efe-9d5d-9ae2afc83a29",
         "name": "Webhook",
         "webhookId": "b6ba96b8-d7c9-4042-99db-101a69cdddf3"
       },
@@ -32,12 +32,12 @@
           208,
           0
         ],
-        "id": "2b91b403-4f38-4ea9-8da5-dcd3cc276dca",
+        "id": "c95f0b4b-2366-4bbb-ad77-89559a39a1bb",
         "name": "Trata Webhook"
       },
       {
         "parameters": {
-          "jsCode": "// Monta o resumo do form (parcial ou completo) + saudação e telefone do lead.\n// Acesso SEGURO em tudo: num parcial as chaves de answers podem nem existir.\nconst CAMPOS = [[\"6a92da4b8490fde669082a69\", \"Nome\"], [\"6a92da4b8490fde669082a6a\", \"WhatsApp\"], [\"6a92da4b8490fde669082a6b\", \"Instagram\"], [\"6a92da4b8490fde669082a6c\", \"E-mail\"], [\"6a92da4b8490fde669082a6e\", \"Faturamento mensal\"], [\"6a92da4b8490fde669082a6d\", \"Ticket da mentoria\"], [\"6a92da4b8490fde669082a76\", \"Agendamentos/mês hoje\"], [\"6a92dcda8490fde669082a96\", \"Agendamentos desejados/mês\"], [\"6a92dc8ec7270f5d1f0c51d6\", \"Como gera agendamentos\"], [\"6a92dc7b8490fde669082a94\", \"O que mais frustra\"], [\"6a92dc16c7270f5d1f0c51d5\", \"Calls/mês (qualificadas)\"], [\"6a92dc0f7c86920578073b58\", \"Já rodou tráfego / investe quanto\"], [\"6a92dbfc7c86920578073b57\", \"Tem gestor de tráfego\"], [\"6a92da4b8490fde669082a77\", \"Disponível pra investir\"], [\"6a92da4b8490fde669082a70\", \"Por que agora\"], [\"6a92da4b8490fde669082a71\", \"Por que deveríamos aceitar\"]];\nconst resp = $('Trata Webhook').item.json.response || {};\nconst ans = resp.answers || {};\nconst val = (id) => {\n  const c = ans[id]?.content;\n  if (c === null || c === undefined) return '';\n  if (c === true) return 'Sim';\n  if (c === false) return 'Não';\n  return Array.isArray(c) ? c.filter(Boolean).join(', ') : String(c);\n};\nconst linhas = CAMPOS.map(([id, rot]) => {\n  const v = val(id);\n  return v ? `*${rot}:* ${v}` : null;\n}).filter(Boolean);\nconst t = resp.tracking || {};\nconst utm = ['utm_source','utm_campaign','utm_medium','utm_content','utm_term']\n  .map(k => `${k}: ${t[k] || ''}`).join('\\n');\nconst hora = Number(new Intl.DateTimeFormat('pt-BR', {\n  timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23',\n}).format(new Date()));\nconst saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';\nconst resumo = linhas.join('\\n\\n')\n  + '\\n\\n*Origens:*\\nFormulário: Agenda lotada ou não paga (yay forms)\\n' + utm;\nreturn [{ json: { ...$json, resumo, saudacao, leadPhone: val('6a92da4b8490fde669082a6a') } }];\n"
+          "jsCode": "// Monta o resumo do form (parcial ou completo) + saudação e telefone do lead.\n// Acesso SEGURO em tudo: num parcial as chaves de answers podem nem existir.\nconst CAMPOS = [[\"6a92da4b8490fde669082a69\", \"Nome\"], [\"6a92da4b8490fde669082a6a\", \"WhatsApp\"], [\"6a92da4b8490fde669082a6b\", \"Instagram\"], [\"6a92da4b8490fde669082a6c\", \"E-mail\"], [\"6a92da4b8490fde669082a6e\", \"Faturamento mensal\"], [\"6a92da4b8490fde669082a6d\", \"Ticket da mentoria\"], [\"6b0edcaed6eb3bc6420a879b\", \"Faturamento da mentoria\"], [\"6a92da4b8490fde669082a76\", \"Agendamentos/mês hoje\"], [\"6a92dcda8490fde669082a96\", \"Agendamentos desejados/mês\"], [\"6a92dc8ec7270f5d1f0c51d6\", \"Como gera agendamentos\"], [\"6a92dc7b8490fde669082a94\", \"O que mais frustra\"], [\"6a92dc16c7270f5d1f0c51d5\", \"Calls/mês (qualificadas)\"], [\"6a92dc0f7c86920578073b58\", \"Já rodou tráfego / investe quanto\"], [\"6a92dbfc7c86920578073b57\", \"Tem gestor de tráfego\"], [\"6a92da4b8490fde669082a77\", \"Disponível pra investir\"], [\"6a92da4b8490fde669082a70\", \"Por que agora\"], [\"6a92da4b8490fde669082a71\", \"Por que deveríamos aceitar\"]];\nconst resp = $('Trata Webhook').item.json.response || {};\nconst ans = resp.answers || {};\nconst val = (id) => {\n  const c = ans[id]?.content;\n  if (c === null || c === undefined) return '';\n  if (c === true) return 'Sim';\n  if (c === false) return 'Não';\n  return Array.isArray(c) ? c.filter(Boolean).join(', ') : String(c);\n};\nconst linhas = CAMPOS.map(([id, rot]) => {\n  const v = val(id);\n  return v ? `*${rot}:* ${v}` : null;\n}).filter(Boolean);\nconst t = resp.tracking || {};\nconst utm = ['utm_source','utm_campaign','utm_medium','utm_content','utm_term']\n  .map(k => `${k}: ${t[k] || ''}`).join('\\n');\nconst hora = Number(new Intl.DateTimeFormat('pt-BR', {\n  timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23',\n}).format(new Date()));\nconst saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';\nconst resumo = linhas.join('\\n\\n')\n  + '\\n\\n*Origens:*\\nFormulário: Agenda lotada ou não paga (yay forms)\\n' + utm;\nreturn [{ json: { ...$json, resumo, saudacao, leadPhone: val('6a92da4b8490fde669082a6a') } }];\n"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
@@ -45,7 +45,7 @@
           416,
           0
         ],
-        "id": "0001f77b-094b-40b1-8855-92fffa934f02",
+        "id": "1adc3b1a-c4bd-4e68-a85b-7164715ba8e6",
         "name": "Resumo do form"
       },
       {
@@ -58,7 +58,7 @@
           624,
           0
         ],
-        "id": "27f1f681-b404-45a4-9eea-d36443976b91",
+        "id": "ece5e69c-4393-4b83-99aa-bec7b4fb0d41",
         "name": "1 · Detecta link Calendly"
       },
       {
@@ -72,7 +72,7 @@
             },
             "conditions": [
               {
-                "id": "2df433e3-f1eb-424e-a0e4-b85fd14223e8",
+                "id": "e7fca4a2-79ce-4eda-9df0-26c93600ed40",
                 "leftValue": "={{ $json.eventUuid }}",
                 "rightValue": "",
                 "operator": {
@@ -93,7 +93,7 @@
           1040,
           -128
         ],
-        "id": "f166d80f-8848-49dd-bb82-ede26497434c",
+        "id": "cacb8aad-44d5-4767-9e5a-45fd11ac0901",
         "name": "2 · Agendou?"
       },
       {
@@ -116,7 +116,7 @@
           1248,
           -224
         ],
-        "id": "337a608f-da8c-4939-9c0d-5ca01b158fe2",
+        "id": "4ae6e990-1029-42d0-89c2-c0919ca0c505",
         "name": "3 · Busca evento (por link)"
       },
       {
@@ -129,7 +129,7 @@
           1456,
           -224
         ],
-        "id": "68090f10-9919-4315-bec1-b0432ca0f518",
+        "id": "73ed6796-9067-4794-b0df-b31715294e94",
         "name": "4 · Dados do evento"
       },
       {
@@ -166,7 +166,7 @@
           1664,
           -224
         ],
-        "id": "4d7b02c7-8447-48e3-bc80-e695546d63f4",
+        "id": "07787955-7468-43a8-a78f-698dc9e07d82",
         "name": "Notifica Alan PV · agendado"
       },
       {
@@ -203,7 +203,7 @@
           1872,
           -224
         ],
-        "id": "0215bd4a-abb8-4070-a3ee-a3dd8d4ada9b",
+        "id": "1b2177f4-4a03-409d-afa6-8670470de1e4",
         "name": "Notifica JP PV · agendado",
         "onError": "continueRegularOutput"
       },
@@ -300,7 +300,7 @@
           2080,
           -224
         ],
-        "id": "8e0d105c-8416-49a9-83f3-c9142f3f0a23",
+        "id": "039639fb-aad1-4bc3-b96d-e6bec75c6c73",
         "name": "Clint · closer",
         "onError": "continueRegularOutput"
       },
@@ -326,7 +326,7 @@
               },
               {
                 "name": "message",
-                "value": "=*Novo lead agendado JP ✅*\n\n\n*Data e hora da Reunião*: {{ $('4 · Dados do evento').item.json.dataHoraGrupo }}\n\n*Closer Responsável:* {{ $('4 · Dados do evento').item.json.closerNome }}\n\n*Nome do lead*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a69']?.content }}\n\n*E-mail*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6c']?.content }}\n\n*Instagram*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6b']?.content }}\n\n*Whatsapp*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6a']?.content }}\n\n*Faturamento*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6e']?.content?.[0] }}\n\n*Ticket da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6d']?.content?.[0] }}\n\n*Agendamentos/mês hoje*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a76']?.content }}\n\n*Agendamentos desejados/mês*: {{ $('Trata Webhook').item.json.response.answers['6a92dcda8490fde669082a96']?.content }}\n\n*Como gera agendamentos*: {{ $('Trata Webhook').item.json.response.answers['6a92dc8ec7270f5d1f0c51d6']?.content }}\n\n*O que mais frustra*: {{ $('Trata Webhook').item.json.response.answers['6a92dc7b8490fde669082a94']?.content }}\n\n*Calls/mês (qualificadas)*: {{ $('Trata Webhook').item.json.response.answers['6a92dc16c7270f5d1f0c51d5']?.content }}\n\n*Já rodou tráfego / investe quanto*: {{ $('Trata Webhook').item.json.response.answers['6a92dc0f7c86920578073b58']?.content }}\n\n*Tem gestor de tráfego*: {{ $('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === true ? 'Sim' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === false ? 'Não' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content || '')) }}\n\n*Disponível pra investir*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a77']?.content?.[0] }}\n\n*Por que agora*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a70']?.content }}\n\n*Por que deveríamos aceitar*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a71']?.content }}\n\n*Origens:*\nFormulário: Agenda lotada ou não paga (yay forms)\n\nutm_source: {{ $('Trata Webhook').item.json.response.tracking.utm_source }}\nutm_campaign: {{ $('Trata Webhook').item.json.response.tracking.utm_campaign }}\nutm_medium: {{ $('Trata Webhook').item.json.response.tracking.utm_medium }}\nutm_content: {{ $('Trata Webhook').item.json.response.tracking.utm_content }}\nutm_term: {{ $('Trata Webhook').item.json.response.tracking.utm_term }}"
+                "value": "=*Novo lead agendado JP ✅*\n\n\n*Data e hora da Reunião*: {{ $('4 · Dados do evento').item.json.dataHoraGrupo }}\n\n*Closer Responsável:* {{ $('4 · Dados do evento').item.json.closerNome }}\n\n*Nome do lead*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a69']?.content }}\n\n*E-mail*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6c']?.content }}\n\n*Instagram*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6b']?.content }}\n\n*Whatsapp*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6a']?.content }}\n\n*Faturamento*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6e']?.content?.[0] }}\n\n*Ticket da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6d']?.content?.[0] }}\n\n*Faturamento da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6b0edcaed6eb3bc6420a879b']?.content?.[0] }}\n\n*Agendamentos/mês hoje*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a76']?.content }}\n\n*Agendamentos desejados/mês*: {{ $('Trata Webhook').item.json.response.answers['6a92dcda8490fde669082a96']?.content }}\n\n*Como gera agendamentos*: {{ $('Trata Webhook').item.json.response.answers['6a92dc8ec7270f5d1f0c51d6']?.content }}\n\n*O que mais frustra*: {{ $('Trata Webhook').item.json.response.answers['6a92dc7b8490fde669082a94']?.content }}\n\n*Calls/mês (qualificadas)*: {{ $('Trata Webhook').item.json.response.answers['6a92dc16c7270f5d1f0c51d5']?.content }}\n\n*Já rodou tráfego / investe quanto*: {{ $('Trata Webhook').item.json.response.answers['6a92dc0f7c86920578073b58']?.content }}\n\n*Tem gestor de tráfego*: {{ $('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === true ? 'Sim' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === false ? 'Não' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content || '')) }}\n\n*Disponível pra investir*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a77']?.content?.[0] }}\n\n*Por que agora*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a70']?.content }}\n\n*Por que deveríamos aceitar*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a71']?.content }}\n\n*Origens:*\nFormulário: Agenda lotada ou não paga (yay forms)\n\nutm_source: {{ $('Trata Webhook').item.json.response.tracking.utm_source }}\nutm_campaign: {{ $('Trata Webhook').item.json.response.tracking.utm_campaign }}\nutm_medium: {{ $('Trata Webhook').item.json.response.tracking.utm_medium }}\nutm_content: {{ $('Trata Webhook').item.json.response.tracking.utm_content }}\nutm_term: {{ $('Trata Webhook').item.json.response.tracking.utm_term }}"
               }
             ]
           },
@@ -338,7 +338,7 @@
           2288,
           -224
         ],
-        "id": "3a19b7c4-6366-41ce-8bbe-5d1934347199",
+        "id": "0a5d0fbf-e882-4dc0-a0ad-86017c71ab17",
         "name": "Notifica grupo · agendado closer",
         "onError": "continueRegularOutput"
       },
@@ -376,7 +376,7 @@
           2496,
           -224
         ],
-        "id": "020fa6f3-f15b-4850-bac5-d861bb2071a5",
+        "id": "2aae3b44-ce2f-4362-b786-728337c20523",
         "name": "Notifica closer PV · agendado",
         "onError": "continueRegularOutput"
       },
@@ -414,7 +414,7 @@
           2704,
           -224
         ],
-        "id": "e0bf575c-a91d-4a5b-a5a8-7542cdc604a4",
+        "id": "c58a2ab9-5dc6-4183-a85b-08c5d1466e4f",
         "name": "Closer → lead · msg 1",
         "onError": "continueRegularOutput"
       },
@@ -429,9 +429,9 @@
           2912,
           -224
         ],
-        "id": "11fe6fb3-bd7d-466d-8884-033770795ae1",
+        "id": "b4178985-d0a9-43c5-af8d-78c303775274",
         "name": "Wait · closer 1",
-        "webhookId": "8540665d-dc53-4052-a8d2-e5c6ee6c395a"
+        "webhookId": "977f9d58-4cfc-4544-85a4-9e593b9e96e0"
       },
       {
         "parameters": {
@@ -467,7 +467,7 @@
           3120,
           -224
         ],
-        "id": "bb655e06-ed0f-42aa-a3c9-4d0e9b4cdf80",
+        "id": "ebb94e9f-ab91-44f3-8de8-723eea919f6d",
         "name": "Closer → lead · msg 2",
         "onError": "continueRegularOutput"
       },
@@ -482,7 +482,7 @@
             },
             "conditions": [
               {
-                "id": "cf9b74a6-19b6-4150-99df-435ff2e66064",
+                "id": "0773e258-20bc-4e82-807c-6d32b428643e",
                 "leftValue": "={{ $('Resumo do form').item.json.leadPhone }}",
                 "rightValue": "",
                 "operator": {
@@ -492,7 +492,7 @@
                 }
               },
               {
-                "id": "ce083174-8610-4c7c-8292-7f41c29cc0c3",
+                "id": "8e57e6a3-c703-4eeb-8207-9efbd7b0a7ea",
                 "leftValue": "={{ $('Trata Webhook').item.json.response.answers?.['6a92da4b8490fde669082a6e']?.content?.[0] || '' }}",
                 "rightValue": "Até R$20.000,00",
                 "operator": {
@@ -511,7 +511,7 @@
           832,
           128
         ],
-        "id": "13b824c4-3460-4ea8-88d6-395da2cd9168",
+        "id": "e4b7d076-1414-4f6a-b1e7-6cb055222c97",
         "name": "WhatsApp e acima de 20k?"
       },
       {
@@ -591,7 +591,7 @@
           1040,
           128
         ],
-        "id": "93b35974-6d7d-49af-b0c6-c98a0865f6c4",
+        "id": "4330a27e-3d2f-4eb2-8b03-db4d3a4d672d",
         "name": "Clint · parcial",
         "onError": "continueRegularOutput"
       },
@@ -629,7 +629,7 @@
           1248,
           128
         ],
-        "id": "97f08b57-50bd-4e6e-a67f-5522a2f7a356",
+        "id": "eab9f601-d501-49eb-98a0-c466be258f87",
         "name": "Notifica Alan PV · não agendou"
       },
       {
@@ -666,7 +666,7 @@
           1456,
           128
         ],
-        "id": "da2223c6-f49f-435d-88cb-f1918720e1fa",
+        "id": "7909b076-ea19-4598-b782-33aa88c1ca13",
         "name": "Notifica JP PV · não agendou",
         "onError": "continueRegularOutput"
       },
@@ -692,7 +692,7 @@
               },
               {
                 "name": "message",
-                "value": "=*Novo lead Parcial entrevista BMA 🚨*\n\n\n*SDR Responsável:* Alan\n\n*Nome do lead*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a69']?.content }}\n\n*E-mail*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6c']?.content }}\n\n*Instagram*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6b']?.content }}\n\n*Whatsapp*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6a']?.content }}\n\n*Faturamento*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6e']?.content?.[0] }}\n\n*Ticket da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6d']?.content?.[0] }}\n\n*Agendamentos/mês hoje*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a76']?.content }}\n\n*Agendamentos desejados/mês*: {{ $('Trata Webhook').item.json.response.answers['6a92dcda8490fde669082a96']?.content }}\n\n*Como gera agendamentos*: {{ $('Trata Webhook').item.json.response.answers['6a92dc8ec7270f5d1f0c51d6']?.content }}\n\n*O que mais frustra*: {{ $('Trata Webhook').item.json.response.answers['6a92dc7b8490fde669082a94']?.content }}\n\n*Calls/mês (qualificadas)*: {{ $('Trata Webhook').item.json.response.answers['6a92dc16c7270f5d1f0c51d5']?.content }}\n\n*Já rodou tráfego / investe quanto*: {{ $('Trata Webhook').item.json.response.answers['6a92dc0f7c86920578073b58']?.content }}\n\n*Tem gestor de tráfego*: {{ $('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === true ? 'Sim' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === false ? 'Não' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content || '')) }}\n\n*Disponível pra investir*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a77']?.content?.[0] }}\n\n*Por que agora*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a70']?.content }}\n\n*Por que deveríamos aceitar*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a71']?.content }}\n\n*Origens:*\nFormulário: Agenda lotada ou não paga (yay forms)\n\nutm_source: {{ $('Trata Webhook').item.json.response.tracking.utm_source }}\nutm_campaign: {{ $('Trata Webhook').item.json.response.tracking.utm_campaign }}\nutm_medium: {{ $('Trata Webhook').item.json.response.tracking.utm_medium }}\nutm_content: {{ $('Trata Webhook').item.json.response.tracking.utm_content }}\nutm_term: {{ $('Trata Webhook').item.json.response.tracking.utm_term }}"
+                "value": "=*Novo lead Parcial entrevista BMA 🚨*\n\n\n*SDR Responsável:* Alan\n\n*Nome do lead*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a69']?.content }}\n\n*E-mail*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6c']?.content }}\n\n*Instagram*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6b']?.content }}\n\n*Whatsapp*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6a']?.content }}\n\n*Faturamento*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6e']?.content?.[0] }}\n\n*Ticket da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6d']?.content?.[0] }}\n\n*Faturamento da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6b0edcaed6eb3bc6420a879b']?.content?.[0] }}\n\n*Agendamentos/mês hoje*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a76']?.content }}\n\n*Agendamentos desejados/mês*: {{ $('Trata Webhook').item.json.response.answers['6a92dcda8490fde669082a96']?.content }}\n\n*Como gera agendamentos*: {{ $('Trata Webhook').item.json.response.answers['6a92dc8ec7270f5d1f0c51d6']?.content }}\n\n*O que mais frustra*: {{ $('Trata Webhook').item.json.response.answers['6a92dc7b8490fde669082a94']?.content }}\n\n*Calls/mês (qualificadas)*: {{ $('Trata Webhook').item.json.response.answers['6a92dc16c7270f5d1f0c51d5']?.content }}\n\n*Já rodou tráfego / investe quanto*: {{ $('Trata Webhook').item.json.response.answers['6a92dc0f7c86920578073b58']?.content }}\n\n*Tem gestor de tráfego*: {{ $('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === true ? 'Sim' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === false ? 'Não' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content || '')) }}\n\n*Disponível pra investir*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a77']?.content?.[0] }}\n\n*Por que agora*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a70']?.content }}\n\n*Por que deveríamos aceitar*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a71']?.content }}\n\n*Origens:*\nFormulário: Agenda lotada ou não paga (yay forms)\n\nutm_source: {{ $('Trata Webhook').item.json.response.tracking.utm_source }}\nutm_campaign: {{ $('Trata Webhook').item.json.response.tracking.utm_campaign }}\nutm_medium: {{ $('Trata Webhook').item.json.response.tracking.utm_medium }}\nutm_content: {{ $('Trata Webhook').item.json.response.tracking.utm_content }}\nutm_term: {{ $('Trata Webhook').item.json.response.tracking.utm_term }}"
               }
             ]
           },
@@ -704,7 +704,7 @@
           1664,
           128
         ],
-        "id": "bb2f0a6e-d104-40f1-bcbe-c29d9c339453",
+        "id": "230fd0b5-864d-4967-a065-8c3ce2193d02",
         "name": "Notifica grupo · parcial",
         "onError": "continueRegularOutput"
       }
@@ -920,7 +920,7 @@
     "name": null,
     "description": null
   },
-  "activeVersionId": "a2daa3cb-c9af-44c4-9fee-d9e2214577f7",
+  "activeVersionId": "a8f9ffd9-def1-4a2c-878f-000f27275be9",
   "connections": {
     "Webhook": {
       "main": [
@@ -1146,7 +1146,7 @@
         0,
         0
       ],
-      "id": "29cb77dc-ccbf-4917-88d1-cc53b67e3c5d",
+      "id": "f505f1f7-db6a-4efe-9d5d-9ae2afc83a29",
       "name": "Webhook",
       "webhookId": "b6ba96b8-d7c9-4042-99db-101a69cdddf3"
     },
@@ -1160,12 +1160,12 @@
         208,
         0
       ],
-      "id": "2b91b403-4f38-4ea9-8da5-dcd3cc276dca",
+      "id": "c95f0b4b-2366-4bbb-ad77-89559a39a1bb",
       "name": "Trata Webhook"
     },
     {
       "parameters": {
-        "jsCode": "// Monta o resumo do form (parcial ou completo) + saudação e telefone do lead.\n// Acesso SEGURO em tudo: num parcial as chaves de answers podem nem existir.\nconst CAMPOS = [[\"6a92da4b8490fde669082a69\", \"Nome\"], [\"6a92da4b8490fde669082a6a\", \"WhatsApp\"], [\"6a92da4b8490fde669082a6b\", \"Instagram\"], [\"6a92da4b8490fde669082a6c\", \"E-mail\"], [\"6a92da4b8490fde669082a6e\", \"Faturamento mensal\"], [\"6a92da4b8490fde669082a6d\", \"Ticket da mentoria\"], [\"6a92da4b8490fde669082a76\", \"Agendamentos/mês hoje\"], [\"6a92dcda8490fde669082a96\", \"Agendamentos desejados/mês\"], [\"6a92dc8ec7270f5d1f0c51d6\", \"Como gera agendamentos\"], [\"6a92dc7b8490fde669082a94\", \"O que mais frustra\"], [\"6a92dc16c7270f5d1f0c51d5\", \"Calls/mês (qualificadas)\"], [\"6a92dc0f7c86920578073b58\", \"Já rodou tráfego / investe quanto\"], [\"6a92dbfc7c86920578073b57\", \"Tem gestor de tráfego\"], [\"6a92da4b8490fde669082a77\", \"Disponível pra investir\"], [\"6a92da4b8490fde669082a70\", \"Por que agora\"], [\"6a92da4b8490fde669082a71\", \"Por que deveríamos aceitar\"]];\nconst resp = $('Trata Webhook').item.json.response || {};\nconst ans = resp.answers || {};\nconst val = (id) => {\n  const c = ans[id]?.content;\n  if (c === null || c === undefined) return '';\n  if (c === true) return 'Sim';\n  if (c === false) return 'Não';\n  return Array.isArray(c) ? c.filter(Boolean).join(', ') : String(c);\n};\nconst linhas = CAMPOS.map(([id, rot]) => {\n  const v = val(id);\n  return v ? `*${rot}:* ${v}` : null;\n}).filter(Boolean);\nconst t = resp.tracking || {};\nconst utm = ['utm_source','utm_campaign','utm_medium','utm_content','utm_term']\n  .map(k => `${k}: ${t[k] || ''}`).join('\\n');\nconst hora = Number(new Intl.DateTimeFormat('pt-BR', {\n  timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23',\n}).format(new Date()));\nconst saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';\nconst resumo = linhas.join('\\n\\n')\n  + '\\n\\n*Origens:*\\nFormulário: Agenda lotada ou não paga (yay forms)\\n' + utm;\nreturn [{ json: { ...$json, resumo, saudacao, leadPhone: val('6a92da4b8490fde669082a6a') } }];\n"
+        "jsCode": "// Monta o resumo do form (parcial ou completo) + saudação e telefone do lead.\n// Acesso SEGURO em tudo: num parcial as chaves de answers podem nem existir.\nconst CAMPOS = [[\"6a92da4b8490fde669082a69\", \"Nome\"], [\"6a92da4b8490fde669082a6a\", \"WhatsApp\"], [\"6a92da4b8490fde669082a6b\", \"Instagram\"], [\"6a92da4b8490fde669082a6c\", \"E-mail\"], [\"6a92da4b8490fde669082a6e\", \"Faturamento mensal\"], [\"6a92da4b8490fde669082a6d\", \"Ticket da mentoria\"], [\"6b0edcaed6eb3bc6420a879b\", \"Faturamento da mentoria\"], [\"6a92da4b8490fde669082a76\", \"Agendamentos/mês hoje\"], [\"6a92dcda8490fde669082a96\", \"Agendamentos desejados/mês\"], [\"6a92dc8ec7270f5d1f0c51d6\", \"Como gera agendamentos\"], [\"6a92dc7b8490fde669082a94\", \"O que mais frustra\"], [\"6a92dc16c7270f5d1f0c51d5\", \"Calls/mês (qualificadas)\"], [\"6a92dc0f7c86920578073b58\", \"Já rodou tráfego / investe quanto\"], [\"6a92dbfc7c86920578073b57\", \"Tem gestor de tráfego\"], [\"6a92da4b8490fde669082a77\", \"Disponível pra investir\"], [\"6a92da4b8490fde669082a70\", \"Por que agora\"], [\"6a92da4b8490fde669082a71\", \"Por que deveríamos aceitar\"]];\nconst resp = $('Trata Webhook').item.json.response || {};\nconst ans = resp.answers || {};\nconst val = (id) => {\n  const c = ans[id]?.content;\n  if (c === null || c === undefined) return '';\n  if (c === true) return 'Sim';\n  if (c === false) return 'Não';\n  return Array.isArray(c) ? c.filter(Boolean).join(', ') : String(c);\n};\nconst linhas = CAMPOS.map(([id, rot]) => {\n  const v = val(id);\n  return v ? `*${rot}:* ${v}` : null;\n}).filter(Boolean);\nconst t = resp.tracking || {};\nconst utm = ['utm_source','utm_campaign','utm_medium','utm_content','utm_term']\n  .map(k => `${k}: ${t[k] || ''}`).join('\\n');\nconst hora = Number(new Intl.DateTimeFormat('pt-BR', {\n  timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23',\n}).format(new Date()));\nconst saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';\nconst resumo = linhas.join('\\n\\n')\n  + '\\n\\n*Origens:*\\nFormulário: Agenda lotada ou não paga (yay forms)\\n' + utm;\nreturn [{ json: { ...$json, resumo, saudacao, leadPhone: val('6a92da4b8490fde669082a6a') } }];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1173,7 +1173,7 @@
         416,
         0
       ],
-      "id": "0001f77b-094b-40b1-8855-92fffa934f02",
+      "id": "1adc3b1a-c4bd-4e68-a85b-7164715ba8e6",
       "name": "Resumo do form"
     },
     {
@@ -1186,7 +1186,7 @@
         624,
         0
       ],
-      "id": "27f1f681-b404-45a4-9eea-d36443976b91",
+      "id": "ece5e69c-4393-4b83-99aa-bec7b4fb0d41",
       "name": "1 · Detecta link Calendly"
     },
     {
@@ -1200,7 +1200,7 @@
           },
           "conditions": [
             {
-              "id": "2df433e3-f1eb-424e-a0e4-b85fd14223e8",
+              "id": "e7fca4a2-79ce-4eda-9df0-26c93600ed40",
               "leftValue": "={{ $json.eventUuid }}",
               "rightValue": "",
               "operator": {
@@ -1221,7 +1221,7 @@
         1040,
         -128
       ],
-      "id": "f166d80f-8848-49dd-bb82-ede26497434c",
+      "id": "cacb8aad-44d5-4767-9e5a-45fd11ac0901",
       "name": "2 · Agendou?"
     },
     {
@@ -1244,7 +1244,7 @@
         1248,
         -224
       ],
-      "id": "337a608f-da8c-4939-9c0d-5ca01b158fe2",
+      "id": "4ae6e990-1029-42d0-89c2-c0919ca0c505",
       "name": "3 · Busca evento (por link)"
     },
     {
@@ -1257,7 +1257,7 @@
         1456,
         -224
       ],
-      "id": "68090f10-9919-4315-bec1-b0432ca0f518",
+      "id": "73ed6796-9067-4794-b0df-b31715294e94",
       "name": "4 · Dados do evento"
     },
     {
@@ -1294,7 +1294,7 @@
         1664,
         -224
       ],
-      "id": "4d7b02c7-8447-48e3-bc80-e695546d63f4",
+      "id": "07787955-7468-43a8-a78f-698dc9e07d82",
       "name": "Notifica Alan PV · agendado"
     },
     {
@@ -1331,7 +1331,7 @@
         1872,
         -224
       ],
-      "id": "0215bd4a-abb8-4070-a3ee-a3dd8d4ada9b",
+      "id": "1b2177f4-4a03-409d-afa6-8670470de1e4",
       "name": "Notifica JP PV · agendado",
       "onError": "continueRegularOutput"
     },
@@ -1428,7 +1428,7 @@
         2080,
         -224
       ],
-      "id": "8e0d105c-8416-49a9-83f3-c9142f3f0a23",
+      "id": "039639fb-aad1-4bc3-b96d-e6bec75c6c73",
       "name": "Clint · closer",
       "onError": "continueRegularOutput"
     },
@@ -1454,7 +1454,7 @@
             },
             {
               "name": "message",
-              "value": "=*Novo lead agendado JP ✅*\n\n\n*Data e hora da Reunião*: {{ $('4 · Dados do evento').item.json.dataHoraGrupo }}\n\n*Closer Responsável:* {{ $('4 · Dados do evento').item.json.closerNome }}\n\n*Nome do lead*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a69']?.content }}\n\n*E-mail*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6c']?.content }}\n\n*Instagram*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6b']?.content }}\n\n*Whatsapp*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6a']?.content }}\n\n*Faturamento*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6e']?.content?.[0] }}\n\n*Ticket da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6d']?.content?.[0] }}\n\n*Agendamentos/mês hoje*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a76']?.content }}\n\n*Agendamentos desejados/mês*: {{ $('Trata Webhook').item.json.response.answers['6a92dcda8490fde669082a96']?.content }}\n\n*Como gera agendamentos*: {{ $('Trata Webhook').item.json.response.answers['6a92dc8ec7270f5d1f0c51d6']?.content }}\n\n*O que mais frustra*: {{ $('Trata Webhook').item.json.response.answers['6a92dc7b8490fde669082a94']?.content }}\n\n*Calls/mês (qualificadas)*: {{ $('Trata Webhook').item.json.response.answers['6a92dc16c7270f5d1f0c51d5']?.content }}\n\n*Já rodou tráfego / investe quanto*: {{ $('Trata Webhook').item.json.response.answers['6a92dc0f7c86920578073b58']?.content }}\n\n*Tem gestor de tráfego*: {{ $('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === true ? 'Sim' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === false ? 'Não' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content || '')) }}\n\n*Disponível pra investir*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a77']?.content?.[0] }}\n\n*Por que agora*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a70']?.content }}\n\n*Por que deveríamos aceitar*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a71']?.content }}\n\n*Origens:*\nFormulário: Agenda lotada ou não paga (yay forms)\n\nutm_source: {{ $('Trata Webhook').item.json.response.tracking.utm_source }}\nutm_campaign: {{ $('Trata Webhook').item.json.response.tracking.utm_campaign }}\nutm_medium: {{ $('Trata Webhook').item.json.response.tracking.utm_medium }}\nutm_content: {{ $('Trata Webhook').item.json.response.tracking.utm_content }}\nutm_term: {{ $('Trata Webhook').item.json.response.tracking.utm_term }}"
+              "value": "=*Novo lead agendado JP ✅*\n\n\n*Data e hora da Reunião*: {{ $('4 · Dados do evento').item.json.dataHoraGrupo }}\n\n*Closer Responsável:* {{ $('4 · Dados do evento').item.json.closerNome }}\n\n*Nome do lead*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a69']?.content }}\n\n*E-mail*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6c']?.content }}\n\n*Instagram*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6b']?.content }}\n\n*Whatsapp*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6a']?.content }}\n\n*Faturamento*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6e']?.content?.[0] }}\n\n*Ticket da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6d']?.content?.[0] }}\n\n*Faturamento da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6b0edcaed6eb3bc6420a879b']?.content?.[0] }}\n\n*Agendamentos/mês hoje*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a76']?.content }}\n\n*Agendamentos desejados/mês*: {{ $('Trata Webhook').item.json.response.answers['6a92dcda8490fde669082a96']?.content }}\n\n*Como gera agendamentos*: {{ $('Trata Webhook').item.json.response.answers['6a92dc8ec7270f5d1f0c51d6']?.content }}\n\n*O que mais frustra*: {{ $('Trata Webhook').item.json.response.answers['6a92dc7b8490fde669082a94']?.content }}\n\n*Calls/mês (qualificadas)*: {{ $('Trata Webhook').item.json.response.answers['6a92dc16c7270f5d1f0c51d5']?.content }}\n\n*Já rodou tráfego / investe quanto*: {{ $('Trata Webhook').item.json.response.answers['6a92dc0f7c86920578073b58']?.content }}\n\n*Tem gestor de tráfego*: {{ $('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === true ? 'Sim' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === false ? 'Não' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content || '')) }}\n\n*Disponível pra investir*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a77']?.content?.[0] }}\n\n*Por que agora*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a70']?.content }}\n\n*Por que deveríamos aceitar*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a71']?.content }}\n\n*Origens:*\nFormulário: Agenda lotada ou não paga (yay forms)\n\nutm_source: {{ $('Trata Webhook').item.json.response.tracking.utm_source }}\nutm_campaign: {{ $('Trata Webhook').item.json.response.tracking.utm_campaign }}\nutm_medium: {{ $('Trata Webhook').item.json.response.tracking.utm_medium }}\nutm_content: {{ $('Trata Webhook').item.json.response.tracking.utm_content }}\nutm_term: {{ $('Trata Webhook').item.json.response.tracking.utm_term }}"
             }
           ]
         },
@@ -1466,7 +1466,7 @@
         2288,
         -224
       ],
-      "id": "3a19b7c4-6366-41ce-8bbe-5d1934347199",
+      "id": "0a5d0fbf-e882-4dc0-a0ad-86017c71ab17",
       "name": "Notifica grupo · agendado closer",
       "onError": "continueRegularOutput"
     },
@@ -1504,7 +1504,7 @@
         2496,
         -224
       ],
-      "id": "020fa6f3-f15b-4850-bac5-d861bb2071a5",
+      "id": "2aae3b44-ce2f-4362-b786-728337c20523",
       "name": "Notifica closer PV · agendado",
       "onError": "continueRegularOutput"
     },
@@ -1542,7 +1542,7 @@
         2704,
         -224
       ],
-      "id": "e0bf575c-a91d-4a5b-a5a8-7542cdc604a4",
+      "id": "c58a2ab9-5dc6-4183-a85b-08c5d1466e4f",
       "name": "Closer → lead · msg 1",
       "onError": "continueRegularOutput"
     },
@@ -1557,9 +1557,9 @@
         2912,
         -224
       ],
-      "id": "11fe6fb3-bd7d-466d-8884-033770795ae1",
+      "id": "b4178985-d0a9-43c5-af8d-78c303775274",
       "name": "Wait · closer 1",
-      "webhookId": "8540665d-dc53-4052-a8d2-e5c6ee6c395a"
+      "webhookId": "977f9d58-4cfc-4544-85a4-9e593b9e96e0"
     },
     {
       "parameters": {
@@ -1595,7 +1595,7 @@
         3120,
         -224
       ],
-      "id": "bb655e06-ed0f-42aa-a3c9-4d0e9b4cdf80",
+      "id": "ebb94e9f-ab91-44f3-8de8-723eea919f6d",
       "name": "Closer → lead · msg 2",
       "onError": "continueRegularOutput"
     },
@@ -1610,7 +1610,7 @@
           },
           "conditions": [
             {
-              "id": "cf9b74a6-19b6-4150-99df-435ff2e66064",
+              "id": "0773e258-20bc-4e82-807c-6d32b428643e",
               "leftValue": "={{ $('Resumo do form').item.json.leadPhone }}",
               "rightValue": "",
               "operator": {
@@ -1620,7 +1620,7 @@
               }
             },
             {
-              "id": "ce083174-8610-4c7c-8292-7f41c29cc0c3",
+              "id": "8e57e6a3-c703-4eeb-8207-9efbd7b0a7ea",
               "leftValue": "={{ $('Trata Webhook').item.json.response.answers?.['6a92da4b8490fde669082a6e']?.content?.[0] || '' }}",
               "rightValue": "Até R$20.000,00",
               "operator": {
@@ -1639,7 +1639,7 @@
         832,
         128
       ],
-      "id": "13b824c4-3460-4ea8-88d6-395da2cd9168",
+      "id": "e4b7d076-1414-4f6a-b1e7-6cb055222c97",
       "name": "WhatsApp e acima de 20k?"
     },
     {
@@ -1719,7 +1719,7 @@
         1040,
         128
       ],
-      "id": "93b35974-6d7d-49af-b0c6-c98a0865f6c4",
+      "id": "4330a27e-3d2f-4eb2-8b03-db4d3a4d672d",
       "name": "Clint · parcial",
       "onError": "continueRegularOutput"
     },
@@ -1757,7 +1757,7 @@
         1248,
         128
       ],
-      "id": "97f08b57-50bd-4e6e-a67f-5522a2f7a356",
+      "id": "eab9f601-d501-49eb-98a0-c466be258f87",
       "name": "Notifica Alan PV · não agendou"
     },
     {
@@ -1794,7 +1794,7 @@
         1456,
         128
       ],
-      "id": "da2223c6-f49f-435d-88cb-f1918720e1fa",
+      "id": "7909b076-ea19-4598-b782-33aa88c1ca13",
       "name": "Notifica JP PV · não agendou",
       "onError": "continueRegularOutput"
     },
@@ -1820,7 +1820,7 @@
             },
             {
               "name": "message",
-              "value": "=*Novo lead Parcial entrevista BMA 🚨*\n\n\n*SDR Responsável:* Alan\n\n*Nome do lead*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a69']?.content }}\n\n*E-mail*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6c']?.content }}\n\n*Instagram*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6b']?.content }}\n\n*Whatsapp*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6a']?.content }}\n\n*Faturamento*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6e']?.content?.[0] }}\n\n*Ticket da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6d']?.content?.[0] }}\n\n*Agendamentos/mês hoje*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a76']?.content }}\n\n*Agendamentos desejados/mês*: {{ $('Trata Webhook').item.json.response.answers['6a92dcda8490fde669082a96']?.content }}\n\n*Como gera agendamentos*: {{ $('Trata Webhook').item.json.response.answers['6a92dc8ec7270f5d1f0c51d6']?.content }}\n\n*O que mais frustra*: {{ $('Trata Webhook').item.json.response.answers['6a92dc7b8490fde669082a94']?.content }}\n\n*Calls/mês (qualificadas)*: {{ $('Trata Webhook').item.json.response.answers['6a92dc16c7270f5d1f0c51d5']?.content }}\n\n*Já rodou tráfego / investe quanto*: {{ $('Trata Webhook').item.json.response.answers['6a92dc0f7c86920578073b58']?.content }}\n\n*Tem gestor de tráfego*: {{ $('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === true ? 'Sim' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === false ? 'Não' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content || '')) }}\n\n*Disponível pra investir*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a77']?.content?.[0] }}\n\n*Por que agora*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a70']?.content }}\n\n*Por que deveríamos aceitar*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a71']?.content }}\n\n*Origens:*\nFormulário: Agenda lotada ou não paga (yay forms)\n\nutm_source: {{ $('Trata Webhook').item.json.response.tracking.utm_source }}\nutm_campaign: {{ $('Trata Webhook').item.json.response.tracking.utm_campaign }}\nutm_medium: {{ $('Trata Webhook').item.json.response.tracking.utm_medium }}\nutm_content: {{ $('Trata Webhook').item.json.response.tracking.utm_content }}\nutm_term: {{ $('Trata Webhook').item.json.response.tracking.utm_term }}"
+              "value": "=*Novo lead Parcial entrevista BMA 🚨*\n\n\n*SDR Responsável:* Alan\n\n*Nome do lead*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a69']?.content }}\n\n*E-mail*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6c']?.content }}\n\n*Instagram*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6b']?.content }}\n\n*Whatsapp*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6a']?.content }}\n\n*Faturamento*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6e']?.content?.[0] }}\n\n*Ticket da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a6d']?.content?.[0] }}\n\n*Faturamento da mentoria*: {{ $('Trata Webhook').item.json.response.answers['6b0edcaed6eb3bc6420a879b']?.content?.[0] }}\n\n*Agendamentos/mês hoje*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a76']?.content }}\n\n*Agendamentos desejados/mês*: {{ $('Trata Webhook').item.json.response.answers['6a92dcda8490fde669082a96']?.content }}\n\n*Como gera agendamentos*: {{ $('Trata Webhook').item.json.response.answers['6a92dc8ec7270f5d1f0c51d6']?.content }}\n\n*O que mais frustra*: {{ $('Trata Webhook').item.json.response.answers['6a92dc7b8490fde669082a94']?.content }}\n\n*Calls/mês (qualificadas)*: {{ $('Trata Webhook').item.json.response.answers['6a92dc16c7270f5d1f0c51d5']?.content }}\n\n*Já rodou tráfego / investe quanto*: {{ $('Trata Webhook').item.json.response.answers['6a92dc0f7c86920578073b58']?.content }}\n\n*Tem gestor de tráfego*: {{ $('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === true ? 'Sim' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content === false ? 'Não' : ($('Trata Webhook').item.json.response.answers['6a92dbfc7c86920578073b57']?.content || '')) }}\n\n*Disponível pra investir*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a77']?.content?.[0] }}\n\n*Por que agora*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a70']?.content }}\n\n*Por que deveríamos aceitar*: {{ $('Trata Webhook').item.json.response.answers['6a92da4b8490fde669082a71']?.content }}\n\n*Origens:*\nFormulário: Agenda lotada ou não paga (yay forms)\n\nutm_source: {{ $('Trata Webhook').item.json.response.tracking.utm_source }}\nutm_campaign: {{ $('Trata Webhook').item.json.response.tracking.utm_campaign }}\nutm_medium: {{ $('Trata Webhook').item.json.response.tracking.utm_medium }}\nutm_content: {{ $('Trata Webhook').item.json.response.tracking.utm_content }}\nutm_term: {{ $('Trata Webhook').item.json.response.tracking.utm_term }}"
             }
           ]
         },
@@ -1832,7 +1832,7 @@
         1664,
         128
       ],
-      "id": "bb2f0a6e-d104-40f1-bcbe-c29d9c339453",
+      "id": "230fd0b5-864d-4967-a065-8c3ce2193d02",
       "name": "Notifica grupo · parcial",
       "onError": "continueRegularOutput"
     }
@@ -1857,6 +1857,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-11-17T14:41:04.207Z",
-  "versionId": "a2daa3cb-c9af-44c4-9fee-d9e2214577f7"
+  "updatedAt": "2026-12-01T14:43:10.904Z",
+  "versionId": "a8f9ffd9-def1-4a2c-878f-000f27275be9"
 }
