@@ -1,9 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "updatedAt": "2026-10-08T18:09:43.218Z",
-    "createdAt": "2026-10-08T18:09:43.218Z",
-    "versionId": "46c6f6da-dab7-4213-bb2d-254944e20481",
+    "updatedAt": "2026-12-02T18:00:43.806Z",
+    "createdAt": "2026-12-02T18:00:43.806Z",
+    "versionId": "705905d9-db22-4954-bf11-4d6b583d7284",
     "workflowId": "O79Em3p6J2cnPbJP",
     "nodes": [
       {
@@ -3680,6 +3680,235 @@
         "retryOnFail": true,
         "maxTries": 5,
         "waitBetweenTries": 5000
+      },
+      {
+        "parameters": {
+          "url": "https://api.calendly.com/event_type_available_times",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "event_type",
+                "value": "https://api.calendly.com/event_types/58505153-d827-452e-ae6f-b47ccde05890"
+              },
+              {
+                "name": "start_time",
+                "value": "={{ $('adiciona 1 dia').item.json.currentDate.toDateTime().toUTC() }}"
+              },
+              {
+                "name": "end_time",
+                "value": "={{ new Date(new Date($('adiciona 10 dias').item.json.currentDate).setUTCHours(23, 59, 59, 0)).toISOString() }}"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Authorization",
+                "value": "Bearer eyJraWQiOiIxY2UxZTEzNjE3ZGNmNzY2YjNjZWJjY2Y4ZGM1YmFmYThhNjVlNjg0MDIzZjdjMzJiZTgzNDliMjM4MDEzNWI0IiwidHlwIjoiUEFUIiwiYWxnIjoiRVMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGguY2FsZW5kbHkuY29tIiwiaWF0IjoxNzE1NzM4NjI0LCJqdGkiOiJmZjE5NzMyNi02NmYzLTRlNTYtYWI1Ny1iM2FiY2NkZTY1ZTQiLCJ1c2VyX3V1aWQiOiJmOTBjZDk3OS1hMWIyLTRjNzUtOTQxZS1mZmQxOGM2YWUxOTIifQ.X5AhIaB_hbfwtt73LI4nDTWJT7LO_iDDJJlDgcb1pUG3CQHKruSeqC4OuzxiKtQWrmAB3UGhIlGa6uirIukURQ"
+              },
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "f7d9f5aa-e269-42e9-8399-0c7568d8e6b9",
+        "name": "CG100K",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          992,
+          4720
+        ],
+        "retryOnFail": true,
+        "maxTries": 5,
+        "waitBetweenTries": 5000,
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "fieldToSplitOut": "collection",
+          "options": {}
+        },
+        "id": "5c78d0c3-094d-498f-82d8-180c30712199",
+        "name": "Split Out CG100K",
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          1200,
+          4720
+        ],
+        "alwaysOutputData": true
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict"
+            },
+            "conditions": [
+              {
+                "id": "7a121759-5e0e-4be1-809d-0bd7b4b4ee3a",
+                "leftValue": "={{ $json.status }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notExists",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "da1f2ca4-dcc6-4807-91ca-533079f6f9df",
+        "name": "If CG100K",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          1424,
+          4720
+        ]
+      },
+      {
+        "parameters": {
+          "operation": "formatDate",
+          "date": "={{ $json.start_time }}",
+          "format": "custom",
+          "customFormat": "dd/MM/yyyy HH:mm",
+          "options": {
+            "timezone": true
+          }
+        },
+        "id": "b11c4c04-ca91-411b-be10-3d7ab43af85a",
+        "name": "Date & Time CG100K",
+        "type": "n8n-nodes-base.dateTime",
+        "typeVersion": 2,
+        "position": [
+          1728,
+          4752
+        ]
+      },
+      {
+        "parameters": {
+          "fieldsToSummarize": {
+            "values": [
+              {
+                "aggregation": "append",
+                "field": "formattedDate"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "4c5b6db6-3e46-4e05-8f27-0e82bdc74ac3",
+        "name": "Summarize CG100K",
+        "type": "n8n-nodes-base.summarize",
+        "typeVersion": 1,
+        "position": [
+          1952,
+          4752
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "const datesArray = $input.all()[0].json[\"appended_formattedDate\"]\n\nfunction generateWhatsAppMessage(datesArray) {\n  let message = \"*Report Diário*\\n\\nSegue o resumo de horários disponíveis para o *CG 100k+*:\\n\\n\";\n\n  datesArray.forEach(dateObj => {\n    message += `${dateObj}\\n`;\n  });\n\n  return message;\n}\n\nconst whatsappMessage = generateWhatsAppMessage(datesArray);\n\nreturn {whatsappMessage}\n"
+        },
+        "id": "b69d0633-c7a8-4e43-910c-ed7b289b9155",
+        "name": "Code CG100K",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2160,
+          4752
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.z-api.io/instances/3CFE88963A26408D365B72B70F2FFCF9/token/DA84CEA8EC9897345A31EA92/send-text",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Client-Token",
+                "value": "Fdeb892ca62d941adbb85b2ec7c8e3a4aS"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "phone",
+                "value": "=120363403070002479-group"
+              },
+              {
+                "name": "message",
+                "value": "={{ $json.whatsappMessage }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "42db47c5-9c93-43bf-8a8d-591126c27239",
+        "name": "Notifica grupo | CG100K",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2384,
+          4752
+        ],
+        "retryOnFail": true,
+        "maxTries": 5,
+        "waitBetweenTries": 5000
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.z-api.io/instances/3CFE88963A26408D365B72B70F2FFCF9/token/DA84CEA8EC9897345A31EA92/send-text",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Client-Token",
+                "value": "Fdeb892ca62d941adbb85b2ec7c8e3a4aS"
+              }
+            ]
+          },
+          "sendBody": true,
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "phone",
+                "value": "=120363403070002479-group"
+              },
+              {
+                "name": "message",
+                "value": "=*Report Diário*\n\nCG 100k+ sem *horários disponíveis*"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "ff521bcd-d7e4-43cb-8429-6e0a5b06b9b3",
+        "name": "CG 100K | Sem horários",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1728,
+          4560
+        ],
+        "retryOnFail": true,
+        "maxTries": 5,
+        "waitBetweenTries": 5000
       }
     ],
     "connections": {
@@ -4593,6 +4822,11 @@
               "node": "CG30",
               "type": "main",
               "index": 0
+            },
+            {
+              "node": "CG100K",
+              "type": "main",
+              "index": 0
             }
           ]
         ]
@@ -4804,13 +5038,93 @@
             }
           ]
         ]
+      },
+      "CG100K": {
+        "main": [
+          [
+            {
+              "node": "Split Out CG100K",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "CG 100K | Sem horários",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split Out CG100K": {
+        "main": [
+          [
+            {
+              "node": "If CG100K",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If CG100K": {
+        "main": [
+          [
+            {
+              "node": "CG 100K | Sem horários",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Date & Time CG100K",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Date & Time CG100K": {
+        "main": [
+          [
+            {
+              "node": "Summarize CG100K",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Summarize CG100K": {
+        "main": [
+          [
+            {
+              "node": "Code CG100K",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Code CG100K": {
+        "main": [
+          [
+            {
+              "node": "Notifica grupo | CG100K",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "authors": "Matheus Cristhyan",
     "name": null,
     "description": null
   },
-  "activeVersionId": "46c6f6da-dab7-4213-bb2d-254944e20481",
+  "activeVersionId": "705905d9-db22-4954-bf11-4d6b583d7284",
   "connections": {
     "Schedule Trigger": {
       "main": [
@@ -5722,6 +6036,11 @@
             "node": "CG30",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "CG100K",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -5928,6 +6247,86 @@
         [
           {
             "node": "Notifica grupo | CG30",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CG100K": {
+      "main": [
+        [
+          {
+            "node": "Split Out CG100K",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "CG 100K | Sem horários",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out CG100K": {
+      "main": [
+        [
+          {
+            "node": "If CG100K",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If CG100K": {
+      "main": [
+        [
+          {
+            "node": "CG 100K | Sem horários",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Date & Time CG100K",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time CG100K": {
+      "main": [
+        [
+          {
+            "node": "Summarize CG100K",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize CG100K": {
+      "main": [
+        [
+          {
+            "node": "Code CG100K",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code CG100K": {
+      "main": [
+        [
+          {
+            "node": "Notifica grupo | CG100K",
             "type": "main",
             "index": 0
           }
@@ -9617,6 +10016,235 @@
       "retryOnFail": true,
       "maxTries": 5,
       "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "url": "https://api.calendly.com/event_type_available_times",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "event_type",
+              "value": "https://api.calendly.com/event_types/58505153-d827-452e-ae6f-b47ccde05890"
+            },
+            {
+              "name": "start_time",
+              "value": "={{ $('adiciona 1 dia').item.json.currentDate.toDateTime().toUTC() }}"
+            },
+            {
+              "name": "end_time",
+              "value": "={{ new Date(new Date($('adiciona 10 dias').item.json.currentDate).setUTCHours(23, 59, 59, 0)).toISOString() }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer eyJraWQiOiIxY2UxZTEzNjE3ZGNmNzY2YjNjZWJjY2Y4ZGM1YmFmYThhNjVlNjg0MDIzZjdjMzJiZTgzNDliMjM4MDEzNWI0IiwidHlwIjoiUEFUIiwiYWxnIjoiRVMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGguY2FsZW5kbHkuY29tIiwiaWF0IjoxNzE1NzM4NjI0LCJqdGkiOiJmZjE5NzMyNi02NmYzLTRlNTYtYWI1Ny1iM2FiY2NkZTY1ZTQiLCJ1c2VyX3V1aWQiOiJmOTBjZDk3OS1hMWIyLTRjNzUtOTQxZS1mZmQxOGM2YWUxOTIifQ.X5AhIaB_hbfwtt73LI4nDTWJT7LO_iDDJJlDgcb1pUG3CQHKruSeqC4OuzxiKtQWrmAB3UGhIlGa6uirIukURQ"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f7d9f5aa-e269-42e9-8399-0c7568d8e6b9",
+      "name": "CG100K",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        992,
+        4720
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "collection",
+        "options": {}
+      },
+      "id": "5c78d0c3-094d-498f-82d8-180c30712199",
+      "name": "Split Out CG100K",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        4720
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "7a121759-5e0e-4be1-809d-0bd7b4b4ee3a",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "da1f2ca4-dcc6-4807-91ca-533079f6f9df",
+      "name": "If CG100K",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        4720
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "formatDate",
+        "date": "={{ $json.start_time }}",
+        "format": "custom",
+        "customFormat": "dd/MM/yyyy HH:mm",
+        "options": {
+          "timezone": true
+        }
+      },
+      "id": "b11c4c04-ca91-411b-be10-3d7ab43af85a",
+      "name": "Date & Time CG100K",
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        4752
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "append",
+              "field": "formattedDate"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4c5b6db6-3e46-4e05-8f27-0e82bdc74ac3",
+      "name": "Summarize CG100K",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1,
+      "position": [
+        1952,
+        4752
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const datesArray = $input.all()[0].json[\"appended_formattedDate\"]\n\nfunction generateWhatsAppMessage(datesArray) {\n  let message = \"*Report Diário*\\n\\nSegue o resumo de horários disponíveis para o *CG 100k+*:\\n\\n\";\n\n  datesArray.forEach(dateObj => {\n    message += `${dateObj}\\n`;\n  });\n\n  return message;\n}\n\nconst whatsappMessage = generateWhatsAppMessage(datesArray);\n\nreturn {whatsappMessage}\n"
+      },
+      "id": "b69d0633-c7a8-4e43-910c-ed7b289b9155",
+      "name": "Code CG100K",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        4752
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/3CFE88963A26408D365B72B70F2FFCF9/token/DA84CEA8EC9897345A31EA92/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "Fdeb892ca62d941adbb85b2ec7c8e3a4aS"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "=120363403070002479-group"
+            },
+            {
+              "name": "message",
+              "value": "={{ $json.whatsappMessage }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "42db47c5-9c93-43bf-8a8d-591126c27239",
+      "name": "Notifica grupo | CG100K",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2384,
+        4752
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/3CFE88963A26408D365B72B70F2FFCF9/token/DA84CEA8EC9897345A31EA92/send-text",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "Fdeb892ca62d941adbb85b2ec7c8e3a4aS"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "=120363403070002479-group"
+            },
+            {
+              "name": "message",
+              "value": "=*Report Diário*\n\nCG 100k+ sem *horários disponíveis*"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ff521bcd-d7e4-43cb-8429-6e0a5b06b9b3",
+      "name": "CG 100K | Sem horários",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1728,
+        4560
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     }
   ],
   "pinData": {
@@ -10218,6 +10846,6 @@
     }
   ],
   "triggerCount": 3,
-  "updatedAt": "2026-10-08T18:09:43.207Z",
-  "versionId": "46c6f6da-dab7-4213-bb2d-254944e20481"
+  "updatedAt": "2026-12-02T18:00:43.794Z",
+  "versionId": "705905d9-db22-4954-bf11-4d6b583d7284"
 }
