@@ -1,0 +1,114 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-23T18:37:36.115Z",
+  "id": "AUfqDQfG21yii3Kk",
+  "isArchived": false,
+  "meta": null,
+  "name": "i39899-readonly-probe",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "i39899probe5a1",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "w1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "i39899probe5a1"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.body.url }}",
+        "method": "={{ $json.body.method || 'GET' }}",
+        "options": {
+          "timeout": 8000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-aws-ec2-metadata-token-ttl-seconds",
+              "value": "21600"
+            }
+          ]
+        }
+      },
+      "id": "h1",
+      "name": "HTTP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({status: $json.statusCode, body: $json.body, err: $json.error}) }}",
+        "options": {}
+      },
+      "id": "r1",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ]
+    }
+  ],
+  "pinData": null,
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-23T18:37:36.115Z",
+      "createdAt": "2026-12-23T18:37:36.115Z",
+      "role": "workflow:owner",
+      "workflowId": "AUfqDQfG21yii3Kk",
+      "projectId": "AxNpta0sA2v4gJ2a"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2026-12-23T18:37:36.115Z",
+  "versionId": "99074860-f9c6-4bed-a221-3f28c339e5b8"
+}
